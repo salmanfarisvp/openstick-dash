@@ -1,0 +1,2 @@
+# openstick-dash: mount remembered USB drives when they are plugged in, tidy up when removed.
+ACTION=="add|remove", SUBSYSTEM=="block", ENV{ID_BUS}=="usb", RUN+="/usr/bin/systemctl --no-block start openstick-dash-storage.service"

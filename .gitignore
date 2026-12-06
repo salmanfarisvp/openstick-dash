@@ -1,0 +1,5 @@
+/target
+/target-docker
+/web/node_modules
+/web/dist
+/dist

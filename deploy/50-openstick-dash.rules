@@ -1,0 +1,18 @@
+// openstick-dash runs as its own user. These are exactly the system actions it needs.
+polkit.addRule(function (action, subject) {
+    if (subject.user !== "openstick-dash") return polkit.Result.NOT_HANDLED;
+    var id = action.id;
+    if (id.indexOf("org.freedesktop.ModemManager1.") === 0 ||
+        id.indexOf("org.freedesktop.NetworkManager.") === 0 ||
+        id.indexOf("org.freedesktop.packagekit.") === 0 ||
+        id === "org.freedesktop.systemd1.manage-units" ||
+        id === "org.freedesktop.systemd1.manage-unit-files" ||
+        id === "org.freedesktop.systemd1.reload-daemon" ||
+        id === "org.freedesktop.login1.reboot" ||
+        id === "org.freedesktop.login1.reboot-multiple-sessions" ||
+        id === "org.freedesktop.login1.power-off" ||
+        id === "org.freedesktop.login1.power-off-multiple-sessions") {
+        return polkit.Result.YES;
+    }
+    return polkit.Result.NOT_HANDLED;
+});

@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenStick dashboard storage helper (USB drives, Samba)
+Documentation=https://github.com/salmanfarisvp/openstick-dash/blob/main/docs/storage.md
+After=local-fs.target
+
+[Service]
+# Root on purpose: it mounts drives and writes the Samba settings. It only reads the
+# wanted state from /var/lib/openstick-dash/storage/ and checks every value (src/helper.rs).
+Type=oneshot
+ExecStart=/usr/local/bin/openstick-dash storage-apply
+EnvironmentFile=-/etc/default/openstick-dash
+TimeoutStartSec=15min
+
+[Install]
+WantedBy=multi-user.target

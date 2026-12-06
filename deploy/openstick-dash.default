@@ -1,0 +1,5 @@
+# openstick-dash settings (read by openstick-dash.service)
+# Address and port. [::]:443 answers on IPv4 and IPv6.
+OSD_LISTEN=[::]:443
+# Comma-separated accounts allowed to sign in (with their normal password).
+OSD_USERS=user

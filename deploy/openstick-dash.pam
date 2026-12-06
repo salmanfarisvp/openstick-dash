@@ -1,0 +1,3 @@
+# PAM service for openstick-dash: same passwords as SSH and the console.
+@include common-auth
+@include common-account
